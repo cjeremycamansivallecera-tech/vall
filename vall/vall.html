@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Stored Procedure - Salary Comparison</title>
+  <style>
+    body {
+      font-family: Georgia, serif;
+      max-width: 860px;
+      margin: 48px auto;
+      padding: 0 24px;
+      background: #fafafa;
+      color: #222;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      color: #777;
+      margin-bottom: 32px;
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-bottom: 12px;
+      color: #333;
+    }
+
+    pre {
+      background: #f0f0f0;
+      padding: 16px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      overflow-x: auto;
+      border: 1px solid #ddd;
+      margin-bottom: 24px;
+    }
+
+    img {
+      width: 100%;
+      max-width: 800px;
+      display: block;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #ddd;
+      margin: 32px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Stored Procedure — Salary Comparison</h1>
+  <p class="subtitle">Advanced Database System · MySQL Workbench</p>
+
+  <hr>
+
+  <h2>1. Stored Procedure Code</h2>
+  <pre>
+DELIMITER //
+CREATE PROCEDURE compare_salaries(IN emp_id1 INT, IN emp_id2 INT)
+BEGIN
+    DECLARE sal1 DOUBLE;
+    DECLARE sal2 DOUBLE;
+    DECLARE name1 VARCHAR(50);
+    DECLARE name2 VARCHAR(50);
+    DECLARE result VARCHAR(200);
+
+    SELECT salary, first_name INTO sal1, name1
+    FROM employees WHERE employee_id = emp_id1;
+
+    SELECT salary, first_name INTO sal2, name2
+    FROM employees WHERE employee_id = emp_id2;
+
+    IF sal1 > sal2 THEN
+        SET result = CONCAT('Employee ', emp_id1, ' (', name1, ') has a higher salary than Employee ', emp_id2, ' (', name2, ')');
+    ELSEIF sal2 > sal1 THEN
+        SET result = CONCAT('Employee ', emp_id2, ' (', name2, ') has a higher salary than Employee ', emp_id1, ' (', name1, ')');
+    ELSE
+        SET result = 'Both employees have equal salaries';
+    END IF;
+
+    SELECT result AS Comparison_Result;
+END //
+DELIMITER ;
+  </pre>
+
+  <hr>
+
+  <h2>2. Execute the Procedure</h2>
+  <pre>CALL compare_salaries(100, 101);</pre>
+
+  <hr>
+
+  <h2>3. Screenshot of Result</h2>
+  <img src="results.jpg" alt="Execution Result">
+
+</body>
+</html>
